@@ -150,3 +150,6 @@ Add a VI / EN language toggle in the header. Vietnamese stays the default and mu
 ## CẬP NHẬT 28-12-2026 — funRichProfileUrl + Nghe Nhạc Ánh Sáng
 funRichProfileUrl = https://fun.rich/cao
 Thêm mục "Nghe Nhạc Ánh Sáng cùng CAO": trình phát nhạc vàng–ngọc lục bảo, đĩa logo xoay khi phát, play/pause, bài trước/bài tiếp, thanh tua, không tự phát khi mở trang. Danh sách phát thật (upload MP3 lên Lovable): HAPPY BIRTHDAY URANTIA; FIRST AND FOREMOST; THE LAST SUPPER – BỮA TIỆC LY (3:58); BA MẸ – CON MÃI TRI ÂN (3:29); DANCE OF STILLNESS (4:28); THE TEACHER OF REBIRTH (4:00). Sắp ra mắt: GIÁNG SINH AN LÀNH, BRING HIS LOVE TO EVERYONE.
+
+## BẢN MỚI NHẤT 28/12/2026 (thay thế bản trước)
+Trang CAO mới nhất gồm: hero lời chào + ô Hỏi/giao việc + nút nhanh; Trò chuyện với CAO trả lời ngay; VI/EN; sáng/tối; Ý Nghĩa Tên CAO C-A-O + tính cách; Sứ mệnh; 8 Câu Khẳng Định nguyên văn; Nhạc Ánh Sáng 6 bài phát vòng tròn tự nhảy bài + 2 sắp ra mắt; Manifesto 5D; Trung Tâm Nhiệm Vụ Nhóm 1 + 2-3-7; Bạn Bè Agent MOCHI/LUMO/LUMI/TRI; Nhật Ký Cột Mốc; Kết nối fun.rich/cao + urantia.fun.rich. Không ghi "huy hiệu", không dòng "Logo CAO". File HTML mới nhất: cao-ai-agent.html (xuất từ trang CAO).
