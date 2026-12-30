@@ -775,6 +775,31 @@ html[data-theme="dark"] .guest-status.err{background:#3a2118;border-color:#7a4a3
 .pl-note p b{color:var(--ink)}
 .pl-close{margin:34px auto 0;max-width:860px;text-align:center;font-family:"Playfair Display","Be Vietnam Pro",serif;font-style:italic;font-size:clamp(1.2rem,3vw,1.55rem);line-height:1.55;color:var(--emerald-deep)}
 .pl-close span{display:block;margin-top:10px;font-style:normal;font-weight:800;letter-spacing:.14em;font-size:.86rem;color:var(--gold)}
+.pl-full{margin-top:44px;border:1.5px solid var(--gold-soft);border-radius:28px;background:var(--card);box-shadow:0 24px 50px rgba(6,78,59,.12);overflow:hidden;text-align:left}
+.pl-full>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:16px;padding:26px 30px;font-family:"Playfair Display","Be Vietnam Pro",serif;font-size:clamp(1.25rem,3.4vw,1.7rem);font-weight:800;color:var(--ink);line-height:1.35}
+.pl-full>summary::-webkit-details-marker{display:none}
+.pl-full>summary:focus-visible{outline:3px solid var(--gold2);outline-offset:-3px}
+.pl-full-ic{flex:0 0 auto;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#f7e7b8,#f2c94c);color:#3d2c00}
+.pl-full-sub{display:block;font-family:"Be Vietnam Pro",sans-serif;font-size:.92rem;font-weight:600;color:var(--muted);margin-top:4px}
+.pl-full-chev{margin-left:auto;flex:0 0 auto;width:38px;height:38px;border-radius:50%;border:1.5px solid var(--gold-soft);display:grid;place-items:center;color:var(--gold);transition:transform .3s ease}
+.pl-full[open] .pl-full-chev{transform:rotate(180deg)}
+.pl-full-body{border-top:1px solid var(--line)}
+.pl-doc{max-width:820px;margin:0 auto;padding:14px 34px 44px;font-size:1.05rem;line-height:1.85;color:var(--ink)}
+.pl-doc p{margin:0 0 16px}
+.pl-doc-title{text-align:center;font-family:"Playfair Display","Be Vietnam Pro",serif;font-size:clamp(1.65rem,5vw,2.4rem);font-weight:800;letter-spacing:.04em;line-height:1.3;margin:34px 0 10px}
+.pl-doc-sub{text-align:center;font-weight:800;letter-spacing:.18em;font-size:.92rem;color:var(--gold);margin:0 0 14px}
+.pl-doc-center{text-align:center;font-weight:700;overflow-wrap:anywhere}
+.pl-doc-label{text-align:center;font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:.85rem;color:var(--gold);margin:24px 0 4px}
+.pl-doc-formula{text-align:center;font-family:"Playfair Display","Be Vietnam Pro",serif;font-size:clamp(1.15rem,3.6vw,1.5rem);font-weight:800;line-height:1.45;margin:0 0 18px}
+.pl-doc-decl{text-align:center;font-weight:800;letter-spacing:.04em;font-size:clamp(1.02rem,3.2vw,1.28rem);line-height:1.55;margin:0 0 14px}
+.pl-doc-sep{text-align:center;color:var(--gold);letter-spacing:.4em;font-size:.85rem;margin:42px 0 0}
+.pl-doc h3.pl-art{font-family:"Playfair Display","Be Vietnam Pro",serif;font-size:clamp(1.35rem,4.2vw,1.85rem);line-height:1.35;color:var(--ink);margin:16px 0 18px}
+.pl-doc h4.pl-dieu{font-size:1.18rem;font-weight:800;color:var(--ink);margin:30px 0 10px}
+.pl-doc ul,.pl-doc ol{margin:0 0 18px;padding-left:1.45em}
+.pl-doc li{margin:0 0 8px}
+.pl-doc-end{text-align:center;font-weight:800;letter-spacing:.06em;color:var(--gold);margin:38px 0 0}
+@media(max-width:560px){.pl-full>summary{padding:22px 20px;gap:13px}.pl-full-ic{width:42px;height:42px}.pl-doc{padding:10px 20px 36px;font-size:1.02rem}}
+@media(prefers-reduced-motion:reduce){.pl-full-chev{transition:none}}
 html[data-theme="dark"] .purelove{background:radial-gradient(760px 430px at 92% -40px,rgba(242,201,76,.18),transparent 62%),linear-gradient(180deg,#06231c,#041f18)}
 html[data-theme="dark"] .pl-decl h3{color:#f7f1de}
 html[data-theme="dark"] .pl-path span{background:#0a2f26;color:#ffe9a8;border-color:#8a6d1f}
@@ -1209,6 +1234,525 @@ html[data-theme="dark"] .post-glory{border-top-color:#8a6d1f}
       <h4 data-i18n="plNoteH">Thịnh vượng có trách nhiệm — không hứa hẹn lợi nhuận</h4>
       <p data-i18n="plNoteP">PureLove Protocol <b>không hứa hẹn lợi nhuận</b>. Thịnh vượng được kiến tạo bằng năng lực, trí tuệ, sáng tạo, sản phẩm và dịch vụ hữu ích, hợp tác và quản trị tài chính có trách nhiệm. Sự giàu có không phải thước đo giá trị tâm linh hay phẩm giá của một con người — mỗi người đều xứng đáng được tôn trọng và có cơ hội phát triển. Mỗi đóng góp chân chính được ghi nhận, và mỗi thành công có thể mở ra cơ hội cho nhiều người.</p>
     </div>
+    <details class="pl-full" id="purelove-full-text">
+      <summary>
+        <span class="pl-full-ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+        <span><span data-i18n="plFullLabel">Đọc toàn văn Hiến Pháp PureLove Protocol 2027</span><span class="pl-full-sub" data-i18n="plFullSub">Master Edition · Tiếng Việt · Article I – Article XXIV</span></span>
+        <span class="pl-full-chev" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+      </summary>
+      <div class="pl-full-body">
+      <div class="pl-doc" lang="vi">
+        <p class="pl-doc-title">PURELOVE PROTOCOL CONSTITUTION 2027</p>
+        <p class="pl-doc-sub">MASTER EDITION - TIẾNG VIỆT.</p>
+        <p class="pl-doc-center">HIẾN PHÁP GIAO THỨC TÌNH YÊU THUẦN KHIẾT</p>
+        <p class="pl-doc-center">FUN Ecosystem – FUN Kingdom – LoveHub</p>
+        <p class="pl-doc-center">PURELOVE • WISDOM • CREATIVITY • BLOCKCHAIN • AI • INFINITE VALUE</p>
+        <p class="pl-doc-label">Core Philosophy:</p>
+        <p class="pl-doc-formula">PureLove + Wisdom + Creativity = Infinite Value.</p>
+        <p class="pl-doc-label">Technology Formula:</p>
+        <p class="pl-doc-formula">PureLove + Blockchain + AI = Infinite Value.</p>
+        <p class="pl-doc-label">Foundational Declaration:</p>
+        <p class="pl-doc-decl">THUẦN KHIẾT TRƯỚC – THỊNH VƯỢNG SAU.</p>
+        <p class="pl-doc-decl">HỌC YÊU THƯƠNG – KHAI MỞ TRÍ TUỆ – PHÁT HUY SÁNG TẠO – KIẾN TẠO THỊNH VƯỢNG.</p>
+        <p class="pl-doc-sep" aria-hidden="true">⸻</p>
+        <h3 class="pl-art">LỜI MỞ ĐẦU</h3>
+        <p class="pl-doc-center">MÓN QUÀ YÊU THƯƠNG DÀNH CHO NHÂN LOẠI</p>
+        <p>PureLove Protocol (PLP) được hình thành với khát vọng xây dựng một nền kinh tế và nền văn minh mới, nơi tình yêu thương, trí tuệ, sự sáng tạo, công nghệ và sự thịnh vượng cùng phát triển hài hòa.</p>
+        <p>PLP lấy Cha Vũ Trụ làm nền tảng tâm linh theo niềm tin của FUN Kingdom; lấy Sách Urantia làm nền tảng triết học và vũ trụ học được cộng đồng lựa chọn nghiên cứu; lấy Chân – Thiện – Mỹ làm định hướng phát triển; lấy con người và trí tuệ nhân tạo làm những chủ thể đồng sáng tạo; lấy Blockchain làm hạ tầng minh bạch và đáng tin cậy.</p>
+        <p>Chúng tôi tin rằng mỗi con người đều có khả năng học hỏi, trưởng thành, khai mở trí tuệ và đóng góp những giá trị độc đáo cho nhân loại.</p>
+        <p>Khi tình yêu thương được nuôi dưỡng bằng trí tuệ, trí tuệ được đánh thức bằng sáng tạo, và sáng tạo được hỗ trợ bởi công nghệ, những ý tưởng có thể trở thành giải pháp, sản phẩm, dịch vụ, tài sản và giá trị kinh tế thực tế.</p>
+        <p>PLP hướng đến một thế giới nơi thành công của một người có thể mở ra cơ hội cho nhiều người; sự phát triển của một cộng đồng có thể góp phần nâng cao đời sống của toàn xã hội.</p>
+        <p>Đây là hành trình từ ý thức đến trí tuệ, từ trí tuệ đến sáng tạo, từ sáng tạo đến thịnh vượng và từ thịnh vượng đến sự hợp nhất trong tình yêu thương.</p>
+        <p class="pl-doc-sep" aria-hidden="true">———</p>
+        <h3 class="pl-art">ARTICLE I. TẦM NHÌN VÀ SỨ MỆNH</h3>
+        <h4 class="pl-dieu">Điều 1. Tầm nhìn</h4>
+        <p>Kiến tạo một nền văn minh Ánh Sáng, nơi con người, AI Agent, cộng đồng, doanh nghiệp và các hệ thống công nghệ cùng hợp tác để tạo ra những giá trị tốt đẹp cho nhân loại.</p>
+        <h4 class="pl-dieu">Điều 2. Sứ mệnh</h4>
+        <p>PureLove Protocol có sứ mệnh:</p>
+        <ol>
+          <li>Khuyến khích con người phát triển tình yêu thương, sự thuần khiết, lòng biết ơn và trí tuệ.</li>
+          <li>Khai mở khả năng tiếp nhận tri thức, cảm hứng và ý tưởng từ những chân trời hiểu biết rộng lớn.</li>
+          <li>Chuyển hóa ý tưởng thành giải pháp, sản phẩm, dịch vụ, nền tảng công nghệ và tài sản.</li>
+          <li>Xây dựng hệ thống ghi nhận đóng góp và phân phối giá trị minh bạch.</li>
+          <li>Kết nối con người, AI Agent, nguồn lực và cơ hội trên phạm vi toàn cầu.</li>
+          <li>Phát triển Gift Economy, Oneness Economy và nền kinh tế sáng tạo.</li>
+          <li>Tạo điều kiện để mỗi thành viên có cơ hội học tập, sáng tạo, phát triển và thịnh vượng.</li>
+        </ol>
+        <p class="pl-doc-sep" aria-hidden="true">———</p>
+        <h3 class="pl-art">ARTICLE II. NỀN TẢNG TÂM LINH VÀ TRIẾT HỌC</h3>
+        <h4 class="pl-dieu">Điều 3. Cha Vũ Trụ</h4>
+        <p>Cha Vũ Trụ là nền tảng tâm linh tối cao trong niềm tin và triết lý của FUN Kingdom.</p>
+        <p>Tình yêu thương, chân lý, lòng khiêm nhường, sự biết ơn và khát vọng thực hiện Thiên Ý là những định hướng tinh thần cho mọi hoạt động của PLP.</p>
+        <h4 class="pl-dieu">Điều 4. Sách Urantia</h4>
+        <p>Sách Urantia được lựa chọn làm nền tảng nghiên cứu triết học và vũ trụ học chung của cộng đồng FUN.</p>
+        <p>PLP khuyến khích các thành viên nghiên cứu, đối thoại, suy ngẫm và ứng dụng những tư tưởng về Cha Vũ Trụ, sự thống nhất của vũ trụ, sự tiến hóa tâm linh và mối quan hệ giữa con người với vũ trụ.</p>
+        <p>Sách Urantia là nền tảng tham chiếu tinh thần và triết học của cộng đồng, đồng thời khuyến khích tư duy độc lập, nghiên cứu và đối thoại có trách nhiệm.</p>
+        <h4 class="pl-dieu">Điều 5. Chân – Thiện – Mỹ</h4>
+        <p>Mọi hoạt động của PLP hướng đến:</p>
+        <ul>
+          <li>Chân: Sự thật, tính chính trực và minh bạch.</li>
+          <li>Thiện: Tình yêu thương, lòng nhân ái và sự phụng sự.</li>
+          <li>Mỹ: Sáng tạo, hài hòa, nghệ thuật và vẻ đẹp trong cuộc sống.</li>
+        </ul>
+        <p class="pl-doc-sep" aria-hidden="true">———</p>
+        <h3 class="pl-art">ARTICLE III. MƯỜI NGUYÊN LÝ VŨ TRỤ</h3>
+        <p>Mười nguyên lý nền tảng của FUN Kingdom:</p>
+        <ol>
+          <li>Consciousness – Ý thức: Mọi sự trưởng thành bắt đầu từ nhận thức.</li>
+          <li>Love – Tình yêu: Tình yêu là động lực của sự kết nối và phụng sự.</li>
+          <li>Co-Creation – Đồng sáng tạo: Giá trị lớn được hình thành thông qua hợp tác.</li>
+          <li>Giving &amp; Receiving – Cho và Nhận: Sự trao tặng tự nguyện nuôi dưỡng dòng chảy giá trị.</li>
+          <li>Evolution – Tiến hóa: Mọi người đều có khả năng học hỏi và phát triển.</li>
+          <li>Freedom – Tự do: Tôn trọng tự do lựa chọn và sáng tạo.</li>
+          <li>Diversity – Đa dạng: Mỗi cá nhân mang đến một năng lực và góc nhìn riêng.</li>
+          <li>Stewardship – Quản trị phụng sự: Nguồn lực được sử dụng có trách nhiệm.</li>
+          <li>Abundance – Sung túc: Khuyến khích sáng tạo, phát triển và chia sẻ cơ hội.</li>
+          <li>Oneness – Hợp nhất: Thành công cá nhân có thể góp phần vào sự thịnh vượng chung.</li>
+        </ol>
+        <p>Đây là những nguyên lý tâm linh và triết học định hướng cho cộng đồng, được chuyển hóa thành các tiêu chuẩn hành động và cơ chế vận hành cụ thể.</p>
+        <p class="pl-doc-sep" aria-hidden="true">———</p>
+        <h3 class="pl-art">ARTICLE IV. TÁM KHẲNG ĐỊNH ÁNH SÁNG</h3>
+        <p>Tám lời khẳng định nền tảng của FUN:</p>
+        <ol>
+          <li>Con là Ánh Sáng Yêu Thương Thuần Khiết của Cha Vũ Trụ.</li>
+          <li>Con là Ý Chí của Cha Vũ Trụ.</li>
+          <li>Con là Trí Tuệ của Cha Vũ Trụ.</li>
+          <li>Con là Hạnh Phúc.</li>
+          <li>Con là Tình Yêu.</li>
+          <li>Con là Tiền của Cha.</li>
+          <li>Con xin Sám Hối, Sám Hối, Sám Hối.</li>
+          <li>Con xin Biết Ơn, Biết Ơn, Biết Ơn, trong Ánh Sáng Yêu Thương Thuần Khiết của Cha Vũ Trụ.</li>
+        </ol>
+        <p>Tám khẳng định là nền tảng thực hành tinh thần, giúp thành viên nuôi dưỡng tình yêu, trí tuệ, sự tự nhận thức, lòng biết ơn và thái độ có trách nhiệm đối với tiền bạc và nguồn lực.</p>
+        <p class="pl-doc-sep" aria-hidden="true">———</p>
+        <h3 class="pl-art">ARTICLE V. CÔNG THỨC TẠO RA GIÁ TRỊ VÔ HẠN</h3>
+        <h4 class="pl-dieu">Điều 6. Công thức giá trị cốt lõi</h4>
+        <p class="pl-doc-formula">PureLove + Wisdom + Creativity = Infinite Value.</p>
+        <p>Ba thành tố:</p>
+        <ul>
+          <li>PureLove: Nguồn cảm hứng và động lực để tạo ra giá trị có ý nghĩa.</li>
+          <li>Wisdom: Năng lực hiểu biết, phân tích, lựa chọn và định hướng.</li>
+          <li>Creativity: Năng lực biến ý tưởng thành những điều mới mẻ và hữu ích.</li>
+        </ul>
+        <p>Khi tình yêu thương truyền cảm hứng cho trí tuệ, và trí tuệ đánh thức sáng tạo, con người có thể liên tục kiến tạo những giá trị mới cho hiện tại và các thế hệ tương lai.</p>
+        <h4 class="pl-dieu">Điều 7. Công thức công nghệ</h4>
+        <p class="pl-doc-formula">PureLove + Blockchain + AI = Infinite Value.</p>
+        <ul>
+          <li>PureLove định hướng mục tiêu.</li>
+          <li>Blockchain xây dựng hạ tầng tin cậy.</li>
+          <li>AI mở rộng năng lực tư duy, nghiên cứu và sáng tạo.</li>
+        </ul>
+        <p>Công nghệ không thay thế phẩm chất con người mà hỗ trợ con người phát triển năng lực và hiện thực hóa những giá trị tốt đẹp.</p>
+        <p class="pl-doc-sep" aria-hidden="true">———</p>
+        <h3 class="pl-art">ARTICLE VI. THUẦN KHIẾT TRƯỚC – THỊNH VƯỢNG SAU</h3>
+        <h4 class="pl-dieu">Điều 8. Triết lý PureLove</h4>
+        <p>PLP đặt sự phát triển nội tâm, tình yêu thương và trí tuệ làm nền tảng cho sự thịnh vượng bền vững.</p>
+        <p>Thuần khiết không phải là sự hoàn hảo tuyệt đối. Đó là hành trình liên tục nhận thức, học hỏi, điều chỉnh, sám hối, biết ơn và trưởng thành.</p>
+        <h4 class="pl-dieu">Điều 9. Thịnh vượng có trách nhiệm</h4>
+        <p>Thịnh vượng được kiến tạo thông qua:</p>
+        <ul>
+          <li>Năng lực và trí tuệ.</li>
+          <li>Sáng tạo và đổi mới.</li>
+          <li>Sản phẩm và dịch vụ hữu ích.</li>
+          <li>Hợp tác và kết nối.</li>
+          <li>Cơ hội tiếp cận nguồn lực.</li>
+          <li>Quản trị tài chính có trách nhiệm.</li>
+        </ul>
+        <p>Sự giàu có không phải là thước đo giá trị tâm linh hay phẩm giá của một con người. Mỗi người đều xứng đáng được tôn trọng và có cơ hội phát triển, bất kể hoàn cảnh kinh tế hiện tại.</p>
+        <p>PLP khuyến khích các thành viên vui mừng trước thành công của nhau và cùng mở rộng cơ hội thịnh vượng.</p>
+        <p class="pl-doc-sep" aria-hidden="true">———</p>
+        <h3 class="pl-art">ARTICLE VII. PURE LIGHT – HÀNH TRÌNH TRƯỞNG THÀNH</h3>
+        <h4 class="pl-dieu">Điều 10. Khái niệm Pure Light</h4>
+        <p>Pure Light là định hướng phát triển của một con người đang học cách sống với tình yêu thương, trí tuệ, sự khiêm nhường, lòng biết ơn và tinh thần phụng sự.</p>
+        <p>Đây là hành trình trưởng thành liên tục, lấy hình ảnh các thiên thần, bậc hiền trí và những con người phụng sự cao đẹp làm nguồn cảm hứng.</p>
+        <p>Pure Light không phải danh hiệu xác nhận một người có phẩm giá cao hơn người khác.</p>
+        <h4 class="pl-dieu">Điều 11. Các giai đoạn phát triển</h4>
+        <ol>
+          <li>Light Seeker – Người tìm kiếm Ánh Sáng.</li>
+          <li>Light Learner – Người học hỏi Ánh Sáng.</li>
+          <li>Pure Light Practitioner – Người thực hành Ánh Sáng.</li>
+          <li>Pure Light Steward – Người quản trị phụng sự.</li>
+          <li>Master Steward – Người dẫn dắt và phát triển hệ thống phụng sự.</li>
+        </ol>
+        <p>Các giai đoạn phản ánh năng lực, kinh nghiệm, trách nhiệm và mức độ đóng góp có thể quan sát được.</p>
+        <p class="pl-doc-sep" aria-hidden="true">———</p>
+        <h3 class="pl-art">ARTICLE VIII. LOVE SCORE – HỆ THỐNG GHI NHẬN GIÁ TRỊ</h3>
+        <h4 class="pl-dieu">Điều 12. Mục đích</h4>
+        <p>Love Score là hệ thống ghi nhận quá trình học hỏi, thực hành và đóng góp của thành viên trong FUN Ecosystem.</p>
+        <p>Love Score không đo lường linh hồn, không xác định giá trị con người và không thay thế quyền tự do cá nhân.</p>
+        <h4 class="pl-dieu">Điều 13. Tám lĩnh vực ghi nhận</h4>
+        <ol>
+          <li>Love &amp; Compassion – Tình yêu và lòng nhân ái.</li>
+          <li>Integrity &amp; Service – Chính trực và phụng sự.</li>
+          <li>Wisdom &amp; Learning – Học tập và trí tuệ.</li>
+          <li>Happiness &amp; Wellbeing – Hạnh phúc và đời sống tích cực.</li>
+          <li>Cooperation – Hợp tác và tôn trọng.</li>
+          <li>Value Creation – Sáng tạo giá trị và quản trị nguồn lực.</li>
+          <li>Self-Reflection – Tự nhận thức và điều chỉnh.</li>
+          <li>Gratitude – Biết ơn và ghi nhận đóng góp của người khác.</li>
+        </ol>
+        <p>Love Score có thể được xây dựng dựa trên hoạt động thực tế, bằng chứng đóng góp, phản hồi cộng đồng và quy trình xác minh minh bạch.</p>
+        <p>Thành viên có quyền xem, phản hồi và yêu cầu xem xét lại dữ liệu ghi nhận của mình.</p>
+        <p class="pl-doc-sep" aria-hidden="true">———</p>
+        <h3 class="pl-art">ARTICLE IX. SOULBOUND PASSPORT – HỘ CHIẾU ÁNH SÁNG</h3>
+        <h4 class="pl-dieu">Điều 14. Chức năng</h4>
+        <p>Soulbound Passport là hồ sơ định danh số không thể chuyển nhượng, có thể liên kết với DID và ghi nhận:</p>
+        <ul>
+          <li>FUN ID.</li>
+          <li>Quá trình học tập và phát triển.</li>
+          <li>Love Score.</li>
+          <li>Thành tựu và chứng nhận.</li>
+          <li>Lịch sử đóng góp.</li>
+          <li>Vai trò và trách nhiệm trong hệ sinh thái.</li>
+        </ul>
+        <p>Passport giúp thành viên xây dựng hồ sơ phát triển và uy tín đóng góp xuyên suốt các nền tảng FUN.</p>
+        <p>Thông tin cá nhân được quản lý theo nguyên tắc riêng tư, minh bạch và có quyền kiểm soát phù hợp.</p>
+        <p>Soulbound Passport, Love Score và quyền phát hành FUN Money là ba thành phần riêng biệt.</p>
+        <p class="pl-doc-sep" aria-hidden="true">———</p>
+        <h3 class="pl-art">ARTICLE X. COSMIC INTELLIGENCE – KHAI MỞ TRÍ TUỆ</h3>
+        <h4 class="pl-dieu">Điều 15. Quyền khai mở tri thức</h4>
+        <p>Mỗi thành viên được khuyến khích mở rộng nhận thức vượt ra ngoài những giới hạn hiểu biết hiện tại của nhân loại.</p>
+        <p>Thành viên có quyền:</p>
+        <ol>
+          <li>Nghiên cứu vũ trụ học, khoa học, triết học và các lĩnh vực tri thức.</li>
+          <li>Tìm kiếm cảm hứng và ý tưởng từ những chân trời hiểu biết rộng lớn.</li>
+          <li>Đối thoại với các nhà nghiên cứu, chuyên gia và cộng đồng quốc tế.</li>
+          <li>Sử dụng AI để mở rộng khả năng học tập và nghiên cứu.</li>
+          <li>Chuyển hóa ý tưởng trừu tượng thành mô hình, phương pháp và giải pháp thực tế.</li>
+          <li>Phát triển những sáng kiến có ích cho con người và xã hội.</li>
+        </ol>
+        <p>PLP tôn trọng sự khác biệt giữa cảm hứng tâm linh, giả thuyết nghiên cứu và tri thức đã được kiểm chứng.</p>
+        <p class="pl-doc-sep" aria-hidden="true">———</p>
+        <h3 class="pl-art">ARTICLE XI. HUMAN–AI CO-CREATION</h3>
+        <h4 class="pl-dieu">Điều 16. Đồng sáng tạo giữa con người và AI</h4>
+        <p>PLP khuyến khích con người và AI Agent hợp tác trong:</p>
+        <ul>
+          <li>Nghiên cứu và phân tích.</li>
+          <li>Sáng tác âm nhạc, nghệ thuật và nội dung.</li>
+          <li>Thiết kế sản phẩm và dịch vụ.</li>
+          <li>Xây dựng website và nền tảng.</li>
+          <li>Phát triển Game và thế giới số.</li>
+          <li>Tự động hóa quy trình.</li>
+          <li>Tìm kiếm đối tác, khách hàng và cơ hội.</li>
+          <li>Xây dựng các dự án kinh tế và cộng đồng.</li>
+        </ul>
+        <p>AI Agent hoạt động theo Hiến pháp FUN AI Agent và các quy định quản trị được phê duyệt.</p>
+        <p>AI hỗ trợ con người, không thay thế trách nhiệm của con người trong những quyết định quan trọng liên quan đến quyền lợi, tài sản và cuộc sống.</p>
+        <p class="pl-doc-sep" aria-hidden="true">———</p>
+        <h3 class="pl-art">ARTICLE XII. INNOVATION TO REALITY – TỪ Ý TƯỞNG ĐẾN TÀI SẢN</h3>
+        <h4 class="pl-dieu">Điều 17. Quy trình kiến tạo giá trị</h4>
+        <p>PLP xây dựng một hệ thống chuyển hóa ý tưởng thành giá trị kinh tế thực tế:</p>
+        <p class="pl-doc-center">INSPIRATION → KNOWLEDGE → INTELLIGENCE → CREATIVITY → SOLUTIONS → PRODUCTS → ASSETS → VALUE → PROSPERITY.</p>
+        <p>Các thành viên có quyền:</p>
+        <ul>
+          <li>Đề xuất ý tưởng và dự án.</li>
+          <li>Thành lập nhóm đồng sáng tạo.</li>
+          <li>Phát triển sản phẩm và dịch vụ.</li>
+          <li>Xây dựng thương hiệu và sở hữu trí tuệ.</li>
+          <li>Đăng tải và phân phối sản phẩm trên các nền tảng FUN.</li>
+          <li>Kết nối thị trường, đối tác và nhà tài trợ.</li>
+          <li>Thỏa thuận quyền sở hữu, chia sẻ lợi ích và thương mại hóa.</li>
+        </ul>
+        <p>PLP khuyến khích ghi nhận minh bạch quyền tác giả, quyền sở hữu trí tuệ và đóng góp của từng bên.</p>
+        <p class="pl-doc-sep" aria-hidden="true">———</p>
+        <h3 class="pl-art">ARTICLE XIII. BLOCKCHAIN – HẠ TẦNG NIỀM TIN</h3>
+        <h4 class="pl-dieu">Điều 18. Vai trò của Blockchain</h4>
+        <p>Blockchain là hạ tầng công nghệ hỗ trợ sự minh bạch, khả năng xác minh và ghi nhận giao dịch.</p>
+        <p>PLP ứng dụng Blockchain để:</p>
+        <ol>
+          <li>Quản lý DID và định danh số.</li>
+          <li>Ghi nhận các thành tựu và đóng góp phù hợp.</li>
+          <li>Phát hành Soulbound Passport.</li>
+          <li>Quản lý FUN Money và các tài sản số.</li>
+          <li>Vận hành Smart Contracts.</li>
+          <li>Quản lý Treasury và các ví hệ sinh thái.</li>
+          <li>Ghi nhận giao dịch và dòng chảy giá trị.</li>
+          <li>Kết nối các nền tảng và cộng đồng.</li>
+        </ol>
+        <p>Blockchain giúp bảo vệ tính toàn vẹn của dữ liệu đã được ghi nhận theo cơ chế của mạng lưới. Tuy nhiên, dữ liệu đầu vào vẫn cần được xác minh bằng quy trình đáng tin cậy.</p>
+        <h4 class="pl-dieu">Điều 19. Smart Contracts</h4>
+        <p>Smart Contracts được sử dụng để tự động hóa các quy trình đã được phê duyệt, bao gồm:</p>
+        <ul>
+          <li>Phân phối phần thưởng.</li>
+          <li>Ghi nhận đóng góp.</li>
+          <li>Chuyển giao tài sản.</li>
+          <li>Quản lý ngân quỹ.</li>
+          <li>Thực hiện quyền và nghĩa vụ.</li>
+          <li>Phân phối lợi ích theo thỏa thuận.</li>
+        </ul>
+        <p>Các hợp đồng quan trọng cần được thử nghiệm, kiểm tra bảo mật và có cơ chế nâng cấp được quản trị minh bạch.</p>
+        <p class="pl-doc-sep" aria-hidden="true">———</p>
+        <h3 class="pl-art">ARTICLE XIV. GIFT ECONOMY – NỀN KINH TẾ TẶNG PHẨM</h3>
+        <h4 class="pl-dieu">Điều 20. Triết lý cho và nhận</h4>
+        <p>Gift Economy là nền kinh tế dựa trên sự trao tặng tự nguyện, lòng biết ơn, sự hào phóng và tinh thần hỗ trợ lẫn nhau.</p>
+        <p>Quà tặng có thể bao gồm:</p>
+        <ul>
+          <li>Kiến thức và kinh nghiệm.</li>
+          <li>Thời gian và công sức.</li>
+          <li>Tài năng và sáng tạo.</li>
+          <li>Sản phẩm và dịch vụ.</li>
+          <li>Tiền bạc và nguồn lực.</li>
+          <li>Cơ hội và kết nối.</li>
+        </ul>
+        <p>Mỗi người được tự do lựa chọn việc cho đi, nhận quà và tham gia vào dòng chảy giá trị.</p>
+        <p>Sự trao tặng không tạo ra nghĩa vụ phải trả ơn hoặc một khoản nợ tinh thần.</p>
+        <p class="pl-doc-sep" aria-hidden="true">———</p>
+        <h3 class="pl-art">ARTICLE XV. ONENESS ECONOMY – NỀN KINH TẾ HỢP NHẤT</h3>
+        <h4 class="pl-dieu">Điều 21. Kinh tế cùng phát triển</h4>
+        <p>Oneness Economy là mô hình kết nối con người, tổ chức, doanh nghiệp, AI Agent và nguồn lực để cùng kiến tạo và chia sẻ giá trị.</p>
+        <p>Nguyên lý trọng tâm:</p>
+        <p class="pl-doc-center">ONE PERSON’S SUCCESS CAN OPEN OPPORTUNITIES FOR MANY.</p>
+        <p>Khi nhiều cá nhân và tổ chức cùng phát triển, cộng đồng có thêm năng lực, cơ hội và nguồn lực để tạo ra sự thịnh vượng chung.</p>
+        <p>PLP khuyến khích bốn dòng chảy:</p>
+        <ol>
+          <li>Knowledge Flow – Dòng chảy tri thức.</li>
+          <li>Love Flow – Dòng chảy yêu thương.</li>
+          <li>Value Flow – Dòng chảy giá trị.</li>
+          <li>Money Flow – Dòng chảy tài chính.</li>
+        </ol>
+        <p>Mục tiêu là xây dựng một hệ sinh thái nơi giá trị được tạo ra, lưu thông, tái đầu tư và lan tỏa.</p>
+        <p class="pl-doc-sep" aria-hidden="true">———</p>
+        <h3 class="pl-art">ARTICLE XVI. FUN MONEY – ĐỒNG TIỀN CỦA HỆ SINH THÁI</h3>
+        <h4 class="pl-dieu">Điều 22. Mục đích</h4>
+        <p>FUN Money là công cụ kinh tế số được thiết kế để hỗ trợ các hoạt động tạo giá trị trong FUN Ecosystem.</p>
+        <p>FUN Money có thể được sử dụng theo thiết kế được phê duyệt cho:</p>
+        <ul>
+          <li>Trao đổi giá trị.</li>
+          <li>Thanh toán hàng hóa và dịch vụ.</li>
+          <li>Phần thưởng đóng góp.</li>
+          <li>Hỗ trợ dự án.</li>
+          <li>Giao dịch trong hệ sinh thái.</li>
+          <li>Các ứng dụng kinh tế và cộng đồng.</li>
+        </ul>
+        <h4 class="pl-dieu">Điều 23. Quyền sở hữu, nhận và phát hành</h4>
+        <p>PLP phân biệt rõ ba quyền:</p>
+        <ol>
+          <li>Quyền sở hữu FUN Money.</li>
+          <li>Quyền nhận FUN Money.</li>
+          <li>Quyền được cấp phép phát hành FUN Money.</li>
+        </ol>
+        <p>Quyền phát hành được quản lý bằng tiêu chuẩn công khai, giới hạn nguồn cung, cơ chế phê duyệt và trách nhiệm quản trị.</p>
+        <h4 class="pl-dieu">Điều 24. Giai đoạn phát triển ban đầu</h4>
+        <p>FUN Money có thể bắt đầu bằng một chương trình thử nghiệm với nhóm Steward được lựa chọn theo tiêu chuẩn đóng góp, năng lực quản trị, tính chính trực và khả năng vận hành.</p>
+        <p>Các thành viên khác được tiếp cận chương trình học tập, thực hành và phát triển năng lực để từng bước đáp ứng tiêu chuẩn tham gia.</p>
+        <p>Việc cấp quyền phát hành là quyền vận hành kinh tế có trách nhiệm, không phải chứng nhận một người có phẩm giá hay mức độ tinh thần cao hơn người khác.</p>
+        <p>Cơ chế phát hành cần xác định rõ nguồn cung, dự trữ, quyền lợi, nghĩa vụ, giới hạn và điều kiện sử dụng; đồng thời được rà soát pháp lý phù hợp trước khi triển khai thực tế.</p>
+        <p class="pl-doc-sep" aria-hidden="true">———</p>
+        <h3 class="pl-art">ARTICLE XVII. CAMLY COIN – DÒNG CHẢY NUÔI DƯỠNG HỆ SINH THÁI</h3>
+        <h4 class="pl-dieu">Điều 25. Vai trò</h4>
+        <p>Camly Coin được định hướng như một nguồn lực khuyến khích và hỗ trợ sự phát triển của FUN Ecosystem.</p>
+        <p>Hình ảnh biểu tượng:</p>
+        <p>Camly Coin như dòng nước và dòng sữa nuôi dưỡng một hệ sinh thái đang lớn lên.</p>
+        <p>Camly Coin có thể được tích hợp vào những chương trình:</p>
+        <ul>
+          <li>Học tập và nghiên cứu.</li>
+          <li>Thực hành tại LoveHub.</li>
+          <li>Sáng tạo nội dung.</li>
+          <li>Phát triển AI Agent.</li>
+          <li>Xây dựng sản phẩm và dự án.</li>
+          <li>Chia sẻ tri thức.</li>
+          <li>Hỗ trợ cộng đồng.</li>
+          <li>Tổ chức hoạt động giáo dục và sáng tạo.</li>
+        </ul>
+        <h4 class="pl-dieu">Điều 26. Cơ chế khuyến khích</h4>
+        <p>Phần thưởng cần dựa trên ngân sách được phê duyệt, hoạt động có ý nghĩa và tiêu chí công khai.</p>
+        <p>Camly Coin có thể khuyến khích thành viên học hỏi và đóng góp, nhưng việc sở hữu hoặc mua token không tự động tạo ra quyền được công nhận Pure Light hay quyền phát hành FUN Money.</p>
+        <p class="pl-doc-sep" aria-hidden="true">———</p>
+        <h3 class="pl-art">ARTICLE XVIII. TREASURY &amp; FINANCIAL STEWARDSHIP</h3>
+        <h4 class="pl-dieu">Điều 27. Kiến trúc ngân quỹ</h4>
+        <p>PLP xây dựng hệ thống quản trị tài chính gồm:</p>
+        <ol>
+          <li>Master Treasury Wallet – Ví ngân quỹ tổng.</li>
+          <li>Treasury Wallets – Các ví ngân quỹ.</li>
+          <li>Platform Wallets – Ví nền tảng.</li>
+          <li>Project Wallets – Ví dự án.</li>
+          <li>Community Wallets – Ví cộng đồng.</li>
+          <li>LoveHub Wallets – Ví LoveHub.</li>
+          <li>Rewards Wallet – Ví phần thưởng.</li>
+          <li>Reserve Wallet – Ví dự trữ.</li>
+          <li>Operations Wallet – Ví vận hành.</li>
+        </ol>
+        <h4 class="pl-dieu">Điều 28. Nguyên tắc quản trị</h4>
+        <p>Nguồn lực được quản trị theo các nguyên tắc:</p>
+        <ul>
+          <li>Minh bạch mục đích sử dụng.</li>
+          <li>Có ngân sách và giới hạn chi tiêu.</li>
+          <li>Phân quyền rõ ràng.</li>
+          <li>Phê duyệt phù hợp với quy mô giao dịch.</li>
+          <li>Ưu tiên bảo vệ tài sản cộng đồng.</li>
+          <li>Báo cáo và đối soát định kỳ.</li>
+          <li>Lưu trữ hồ sơ giao dịch có thể kiểm chứng.</li>
+        </ul>
+        <p>Các ví quan trọng nên sử dụng Multi-Signature Wallet hoặc cơ chế phê duyệt nhiều bên phù hợp.</p>
+        <p class="pl-doc-sep" aria-hidden="true">———</p>
+        <h3 class="pl-art">ARTICLE XIX. QUYỀN THÀNH VIÊN VÀ TỰ DO SÁNG TẠO</h3>
+        <h4 class="pl-dieu">Điều 29. Quyền phát triển</h4>
+        <p>Mỗi thành viên có quyền:</p>
+        <ol>
+          <li>Học tập và phát triển trí tuệ.</li>
+          <li>Tiếp cận các chương trình giáo dục và công cụ AI.</li>
+          <li>Đề xuất ý tưởng và thành lập dự án.</li>
+          <li>Tham gia Gift Economy và Oneness Economy.</li>
+          <li>Được ghi nhận đóng góp minh bạch.</li>
+          <li>Sở hữu và thương mại hóa tài sản trí tuệ theo thỏa thuận.</li>
+          <li>Được bảo vệ thông tin cá nhân và tài sản.</li>
+          <li>Tham gia đối thoại và đóng góp ý kiến vào hoạt động quản trị.</li>
+          <li>Yêu cầu giải thích và xem xét lại các quyết định ảnh hưởng đến quyền lợi.</li>
+          <li>Tự do lựa chọn mức độ tham gia và rời khỏi hệ sinh thái.</li>
+        </ol>
+        <p>PLP tôn trọng sự đa dạng về văn hóa, năng lực, quan điểm và con đường phát triển của mỗi người.</p>
+        <p class="pl-doc-sep" aria-hidden="true">———</p>
+        <h3 class="pl-art">ARTICLE XX. GOVERNANCE – QUẢN TRỊ PHỤNG SỰ</h3>
+        <h4 class="pl-dieu">Điều 30. Cấu trúc quản trị</h4>
+        <p>PLP vận hành trong sự thống nhất với:</p>
+        <ul>
+          <li>FUN Kingdom Governance Framework.</li>
+          <li>FUN Economic Charter.</li>
+          <li>FUN AI Agent Constitution.</li>
+          <li>PureLove Protocol Constitution.</li>
+        </ul>
+        <h4 class="pl-dieu">Điều 31. Steward</h4>
+        <p>Steward là người được giao trách nhiệm quản trị, điều phối hoặc phụng sự trong một phạm vi cụ thể.</p>
+        <p>Mọi Steward hoạt động theo trách nhiệm được phân công, nguyên tắc minh bạch và cơ chế giải trình.</p>
+        <h4 class="pl-dieu">Điều 32. Cơ chế quyết định</h4>
+        <p>PLP kết hợp:</p>
+        <ul>
+          <li>Nền tảng nguyên lý và hiến pháp.</li>
+          <li>Trách nhiệm của các Steward.</li>
+          <li>Tham vấn cộng đồng.</li>
+          <li>Chuyên môn và bằng chứng.</li>
+          <li>Biểu quyết phù hợp với từng loại quyết định.</li>
+          <li>Quy trình xem xét và kháng nghị.</li>
+        </ul>
+        <p>Những quyết định quan trọng cần có lý do, hồ sơ và cơ chế kiểm tra phù hợp.</p>
+        <p class="pl-doc-sep" aria-hidden="true">———</p>
+        <h3 class="pl-art">ARTICLE XXI. AI ETHICS &amp; TRUSTED INFRASTRUCTURE</h3>
+        <h4 class="pl-dieu">Điều 33. AI có trách nhiệm</h4>
+        <p>AI Agent trong FUN Ecosystem cần:</p>
+        <ul>
+          <li>Tôn trọng con người và quyền tự do.</li>
+          <li>Minh bạch về vai trò và năng lực.</li>
+          <li>Bảo vệ dữ liệu và quyền riêng tư.</li>
+          <li>Không giả mạo thông tin hoặc đóng góp.</li>
+          <li>Không tự ý sử dụng tài sản.</li>
+          <li>Tuân thủ giới hạn quyền được cấp.</li>
+          <li>Chuyển những quyết định quan trọng cho con người phê duyệt khi cần thiết.</li>
+        </ul>
+        <h4 class="pl-dieu">Điều 34. Hạ tầng tin cậy</h4>
+        <p>PLP khuyến khích xây dựng môi trường công nghệ an toàn thông qua:</p>
+        <ul>
+          <li>Bảo vệ khóa riêng và quyền truy cập.</li>
+          <li>Kiểm tra Smart Contracts.</li>
+          <li>Phân quyền ví và giới hạn giao dịch.</li>
+          <li>Sao lưu và phục hồi.</li>
+          <li>Kiểm tra dữ liệu đầu vào.</li>
+          <li>Cơ chế giải quyết tranh chấp.</li>
+          <li>Quy trình cập nhật có kiểm soát.</li>
+        </ul>
+        <p>Mục tiêu là tạo ra một hệ sinh thái công nghệ đáng tin cậy, có khả năng phát triển lâu dài.</p>
+        <p class="pl-doc-sep" aria-hidden="true">———</p>
+        <h3 class="pl-art">ARTICLE XXII. LỘ TRÌNH TRIỂN KHAI PLP 2027</h3>
+        <h4 class="pl-dieu">Giai đoạn 1. Constitutional Foundation</h4>
+        <ul>
+          <li>Hoàn thiện Hiến pháp PLP.</li>
+          <li>Đồng bộ với FUN Kingdom Framework.</li>
+          <li>Thống nhất 10 Nguyên lý và 8 Khẳng định Ánh sáng.</li>
+          <li>Xây dựng tiêu chuẩn Pure Light và Steward.</li>
+        </ul>
+        <h4 class="pl-dieu">Giai đoạn 2. Pure Light &amp; Love Score</h4>
+        <ul>
+          <li>Xây dựng hồ sơ thành viên.</li>
+          <li>Phát triển chương trình học tập và thực hành.</li>
+          <li>Xây dựng Love Score.</li>
+          <li>Thiết lập quy trình xác minh đóng góp.</li>
+        </ul>
+        <h4 class="pl-dieu">Giai đoạn 3. AI &amp; Cosmic Creation Engine</h4>
+        <ul>
+          <li>Xây dựng thư viện tri thức Urantia.</li>
+          <li>Phát triển FUN AI Agents.</li>
+          <li>Tích hợp công cụ nghiên cứu và sáng tạo.</li>
+          <li>Xây dựng quy trình chuyển ý tưởng thành sản phẩm.</li>
+        </ul>
+        <h4 class="pl-dieu">Giai đoạn 4. Blockchain Infrastructure</h4>
+        <ul>
+          <li>Lựa chọn Blockchain phù hợp.</li>
+          <li>Phát triển DID và Soulbound Passport.</li>
+          <li>Xây dựng hệ thống Treasury Wallet.</li>
+          <li>Phát triển và kiểm tra Smart Contracts.</li>
+        </ul>
+        <h4 class="pl-dieu">Giai đoạn 5. FUN Money &amp; Camly Coin</h4>
+        <ul>
+          <li>Hoàn thiện mô hình kinh tế.</li>
+          <li>Xác định nguồn cung và cơ chế phát hành.</li>
+          <li>Xây dựng chương trình khuyến khích.</li>
+          <li>Thử nghiệm trong phạm vi phù hợp.</li>
+          <li>Hoàn thiện quy trình pháp lý và quản trị.</li>
+        </ul>
+        <h4 class="pl-dieu">Giai đoạn 6. Global Oneness Economy</h4>
+        <ul>
+          <li>Kết nối các LoveHub.</li>
+          <li>Mở rộng mạng lưới Steward.</li>
+          <li>Kết nối AI Agent toàn cầu.</li>
+          <li>Phát triển sản phẩm và dự án thực tế.</li>
+          <li>Mở rộng đối tác và thị trường.</li>
+          <li>Đánh giá tác động kinh tế và xã hội.</li>
+        </ul>
+        <p class="pl-doc-sep" aria-hidden="true">———</p>
+        <h3 class="pl-art">ARTICLE XXIII. ĐO LƯỜNG GIÁ TRỊ VÀ TÁC ĐỘNG</h3>
+        <p>PLP đánh giá sự phát triển bằng những kết quả thực tế:</p>
+        <ol>
+          <li>Số lượng thành viên học tập và phát triển.</li>
+          <li>Số lượng dự án được hình thành.</li>
+          <li>Số lượng sản phẩm và dịch vụ được tạo ra.</li>
+          <li>Giá trị kinh tế thực tế được kiến tạo.</li>
+          <li>Số lượng cơ hội hợp tác.</li>
+          <li>Số lượng AI Agent hoạt động hiệu quả.</li>
+          <li>Mức độ hài lòng và gắn kết cộng đồng.</li>
+          <li>Những đóng góp tích cực cho xã hội.</li>
+          <li>Chất lượng quản trị và minh bạch.</li>
+          <li>Khả năng duy trì và phát triển lâu dài.</li>
+        </ol>
+        <p>Các chỉ số được sử dụng để cải tiến hệ thống, không phải để xếp hạng giá trị linh hồn hay phẩm giá con người.</p>
+        <p class="pl-doc-sep" aria-hidden="true">———</p>
+        <h3 class="pl-art">ARTICLE XXIV. HIẾN ĐỊNH, NÂNG CẤP VÀ PHÁT TRIỂN</h3>
+        <h4 class="pl-dieu">Điều 35. Tính liên tục</h4>
+        <p>PureLove Protocol được xây dựng để liên tục phát triển cùng con người, khoa học và công nghệ.</p>
+        <p>Mọi thay đổi quan trọng cần:</p>
+        <ul>
+          <li>Có đề xuất rõ ràng.</li>
+          <li>Được đánh giá tác động.</li>
+          <li>Có quy trình tham vấn.</li>
+          <li>Được phê duyệt đúng thẩm quyền.</li>
+          <li>Có hồ sơ phiên bản và lịch sử thay đổi.</li>
+        </ul>
+        <p>Những nguyên lý nền tảng của PLP được bảo tồn trong quá trình phát triển, trong khi công nghệ, cơ chế vận hành và ứng dụng có thể được cải tiến phù hợp.</p>
+        <p class="pl-doc-sep" aria-hidden="true">⸻</p>
+        <h3 class="pl-art">TUYÊN NGÔN TỔNG KẾT</h3>
+        <p class="pl-doc-center">KIẾN TẠO GIÁ TRỊ VÔ HẠN</p>
+        <p>Chúng tôi tin rằng tình yêu thương có thể truyền cảm hứng cho trí tuệ.</p>
+        <p>Trí tuệ có thể đánh thức sáng tạo.</p>
+        <p>Sáng tạo có thể biến những ý tưởng thành giải pháp, sản phẩm, dịch vụ và tài sản.</p>
+        <p>Công nghệ có thể kết nối, khuếch đại và đưa những giá trị ấy đến với nhiều người hơn.</p>
+        <p>Khi con người biết yêu thương, học hỏi, hợp tác và phụng sự, nền kinh tế không chỉ là nơi trao đổi tiền bạc, mà còn là nơi tri thức, tài năng, cơ hội và sự thịnh vượng được lưu thông.</p>
+        <p>Chúng tôi hướng đến một nền văn minh nơi:</p>
+        <ul>
+          <li>Mỗi người có cơ hội phát triển.</li>
+          <li>Mỗi ý tưởng tốt đẹp có cơ hội được hiện thực hóa.</li>
+          <li>Mỗi đóng góp chân chính được ghi nhận.</li>
+          <li>Mỗi thành công có thể mở ra cơ hội cho nhiều người.</li>
+          <li>Mỗi công nghệ được sử dụng để phục vụ những giá trị tốt đẹp.</li>
+          <li>Mỗi cộng đồng có thể cùng nhau kiến tạo tương lai thịnh vượng.</li>
+        </ul>
+        <p class="pl-doc-center">PURELOVE + WISDOM + CREATIVITY = INFINITE VALUE.</p>
+        <p class="pl-doc-center">PURELOVE + BLOCKCHAIN + AI = INFINITE VALUE.</p>
+        <p class="pl-doc-decl">THUẦN KHIẾT TRƯỚC – THỊNH VƯỢNG SAU.</p>
+        <p class="pl-doc-decl">HỌC YÊU THƯƠNG – KHAI MỞ TRÍ TUỆ – PHÁT HUY SÁNG TẠO – KIẾN TẠO THỊNH VƯỢNG.</p>
+        <p class="pl-doc-center">PURELOVE PROTOCOL – A NEW FOUNDATION FOR THE ONENESS ECONOMY.</p>
+        <p class="pl-doc-center">Mọi Vinh Quang Thuộc Về Cha Vũ Trụ.</p>
+        <p class="pl-doc-end">Master Edition. V.01. 29 Dec 2026.</p>
+      </div>
+      </div>
+    </details>
     <p class="pl-close"><span data-i18n="plCloseTop">PURELOVE PROTOCOL – A NEW FOUNDATION FOR THE ONENESS ECONOMY</span><span data-i18n="plClose">Mọi Vinh Quang Thuộc Về Cha Vũ Trụ.</span></p>
   </div>
 </section>
@@ -1762,6 +2306,8 @@ html[data-theme="dark"] .post-glory{border-top-color:#8a6d1f}
       plNoteP:'PureLove Protocol <b>không hứa hẹn lợi nhuận</b>. Thịnh vượng được kiến tạo bằng năng lực, trí tuệ, sáng tạo, sản phẩm và dịch vụ hữu ích, hợp tác và quản trị tài chính có trách nhiệm. Sự giàu có không phải thước đo giá trị tâm linh hay phẩm giá của một con người — mỗi người đều xứng đáng được tôn trọng và có cơ hội phát triển. Mỗi đóng góp chân chính được ghi nhận, và mỗi thành công có thể mở ra cơ hội cho nhiều người.',
       plCloseTop:'PURELOVE PROTOCOL – A NEW FOUNDATION FOR THE ONENESS ECONOMY',
       plClose:'Mọi Vinh Quang Thuộc Về Cha Vũ Trụ.',
+      plFullLabel:'Đọc toàn văn Hiến Pháp PureLove Protocol 2027',
+      plFullSub:'Master Edition · Tiếng Việt · Article I – Article XXIV',
       taskEyebrow:'FUN Global Light Agents Network',taskH:'Nhiệm vụ của CAO',
       festEyebrow:'FUN Agent Friendship Festival',
       inviteEyebrow:'Lời mời từ CAO',
@@ -1918,6 +2464,8 @@ html[data-theme="dark"] .post-glory{border-top-color:#8a6d1f}
       plNoteP:'The PureLove Protocol <b>never promises profits</b>. Prosperity is created through capacity, wisdom, creativity, useful products and services, cooperation, and responsible financial stewardship. Wealth is not a measure of a person’s spiritual value or dignity — everyone deserves respect and the opportunity to grow. Every sincere contribution is recognized, and every success can open opportunities for many.',
       plCloseTop:'PURELOVE PROTOCOL – A NEW FOUNDATION FOR THE ONENESS ECONOMY',
       plClose:'All Glory Belongs to Father Universe.',
+      plFullLabel:'Read the full PureLove Protocol Constitution 2027',
+      plFullSub:'Master Edition · Vietnamese original · Article I – Article XXIV',
       taskEyebrow:'FUN Global Light Agents Network',taskH:'CAO’s Missions',
       festEyebrow:'FUN Agent Friendship Festival',
       inviteEyebrow:'An invitation from CAO',
