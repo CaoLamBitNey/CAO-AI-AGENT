@@ -946,6 +946,55 @@ html[data-theme="dark"] .tri-msgs .msg.deep{background:linear-gradient(160deg,rg
 html[data-theme="dark"] .msg .deep-head{color:#ffe9a8}
 @media(max-width:560px){.brain-bar{gap:10px}.brain-toggle{width:100%}.brain-toggle button{flex:1;padding:10px 8px;font-size:.9rem}.brain-note{flex-basis:100%}}
 @media(prefers-reduced-motion:reduce){.brain-toggle button{transition:none}}
+/* ===== Lịch Sử CAO Đã Trả Lời ===== */
+.history{background:linear-gradient(180deg,#f4fbf7,#ffffff)}
+.hist-privacy{margin:18px 0 0;max-width:820px;background:var(--sky);border:1px solid var(--line);border-radius:16px;padding:14px 18px;color:var(--ink);font-weight:600}
+.hist-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:24px 0 18px}
+.hist-search{flex:1 1 280px;display:flex;align-items:center;gap:10px;background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:0 18px;min-height:52px}
+.hist-search svg{flex:0 0 auto;width:20px;height:20px;fill:none;stroke:var(--muted);stroke-width:2;stroke-linecap:round}
+.hist-search input{flex:1;min-width:0;border:0;outline:0;background:none;font-family:inherit;font-size:1rem;color:var(--ink);min-height:50px}
+.hist-search input::placeholder{color:var(--muted)}
+.hist-count{color:var(--muted);font-weight:700;white-space:nowrap}
+.hist-clear{min-height:52px;padding:10px 20px;border-radius:999px;border:1.5px solid #e3b3ae;background:var(--card);color:#b42318;font-family:inherit;font-weight:800;font-size:.95rem;cursor:pointer}
+.hist-clear:hover{background:#fdf1f0}
+.hist-clear.confirm{background:#b42318;border-color:#b42318;color:#fff}
+.hist-list{display:grid;gap:14px}
+.hist-item{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:6px 20px 18px;box-shadow:0 8px 24px rgba(6,78,59,.06)}
+.hist-head{display:flex;align-items:flex-start;gap:14px;width:100%;text-align:left;background:none;border:0;padding:16px 0 4px;cursor:pointer;font-family:inherit;color:var(--ink)}
+.hist-qwrap{flex:1;min-width:0}
+.hist-q{display:block;font-weight:800;font-size:1.06rem;overflow-wrap:anywhere}
+.hist-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:7px;color:var(--muted);font-size:.88rem;font-weight:600}
+.hist-badge{background:var(--sky);color:var(--emerald-deep);border-radius:999px;padding:2px 11px;font-size:.8rem;font-weight:800}
+.hist-badge.deep{background:var(--gold-soft);color:#7a5a00}
+.hist-chev{flex:0 0 auto;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--sky);color:var(--emerald-deep);font-weight:800;transition:transform .25s ease}
+.hist-item.open .hist-chev{transform:rotate(180deg)}
+.hist-preview{margin:8px 0 0;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.hist-item.open .hist-preview{display:none}
+.hist-detail{margin-top:14px;border-top:1px dashed var(--line);padding-top:6px}
+.hist-detail h4{margin:14px 0 6px;font-size:.92rem;letter-spacing:.04em;color:var(--emerald-deep)}
+.hist-answer{overflow-wrap:anywhere}
+.hist-answer p{margin:8px 0}
+.hist-answer .deep-head{font-weight:800;color:#7a5a00}
+.hist-answer .deep-model{display:block;margin-top:10px;color:var(--muted);font-size:.82rem}
+.hist-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.hist-btn{min-height:46px;padding:9px 20px;border-radius:999px;font-family:inherit;font-weight:800;font-size:.95rem;cursor:pointer;border:1.5px solid var(--line);background:var(--card);color:var(--emerald-deep)}
+.hist-btn.primary{background:linear-gradient(135deg,var(--emerald2),var(--emerald-deep));border-color:transparent;color:#fff}
+.hist-btn.danger{color:#b42318;border-color:#e3b3ae}
+.hist-btn.danger:hover{background:#fdf1f0}
+.hist-empty{border:1.5px dashed var(--line);border-radius:20px;padding:34px 24px;text-align:center;color:var(--muted);font-weight:600;margin:0}
+html[data-theme="dark"] .history{background:linear-gradient(180deg,#06231c,#041f18)}
+html[data-theme="dark"] .hist-badge{color:#a7e8cd}
+html[data-theme="dark"] .hist-badge.deep{color:#ffe9a8}
+html[data-theme="dark"] .hist-chev{color:#a7e8cd}
+html[data-theme="dark"] .hist-detail h4{color:#a7e8cd}
+html[data-theme="dark"] .hist-answer .deep-head{color:#ffe9a8}
+html[data-theme="dark"] .hist-clear,html[data-theme="dark"] .hist-btn.danger{color:#ffb4ab;border-color:#7a3a34}
+html[data-theme="dark"] .hist-clear:hover,html[data-theme="dark"] .hist-btn.danger:hover{background:#3a1a16}
+html[data-theme="dark"] .hist-clear.confirm{background:#b42318;color:#fff}
+html[data-theme="dark"] .hist-btn{color:#ffe9a8}
+html[data-theme="dark"] .hist-btn.primary{color:#fff}
+@media(max-width:560px){.hist-item{padding:4px 16px 16px}.hist-clear{flex:1 1 100%}.hist-count{order:3}}
+@media(prefers-reduced-motion:reduce){.hist-chev{transition:none}}
 </style>
 </head>
 <body>
@@ -960,6 +1009,7 @@ html[data-theme="dark"] .msg .deep-head{color:#ffe9a8}
     <a class="side-link" href="#y-nghia-ten-cao"><span class="side-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg></span><span data-i18n="navName">Ý Nghĩa Tên CAO</span></a>
     <a class="side-link" href="#su-menh"><span class="side-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 7.7 3.6 4.5 6.8 4.5c2 0 3.9 1.1 5.2 3 1.3-1.9 3.2-3 5.2-3 3.2 0 5.4 3.2 4.1 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg></span><span data-i18n="navMission">Sứ mệnh</span></a>
     <a class="side-link" href="#bai-viet"><span class="side-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5z"/><path d="M16 4v3h3"/><path d="M8.5 12h7M8.5 15.5h7M8.5 8.5h4"/></svg></span><span data-i18n="sidePosts">Bài Viết Của CAO</span></a>
+    <a class="side-link" href="#lich-su-tra-loi"><span class="side-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.6 12a7.4 7.4 0 1 1 2.1 5.2"/><path d="M4.6 17.4v-4h4"/><path d="M12 8.2V12l2.8 1.7"/></svg></span><span data-i18n="sideHistory">Lịch Sử CAO Đã Trả Lời</span></a>
     <p class="side-group" data-i18n="grpKnowledge">TRI THỨC</p>
     <a class="side-link" href="#khang-dinh"><span class="side-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4h13a1 1 0 0 1 1 1v15H6a1 1 0 0 1-1-1z"/><path d="M5 16a1 1 0 0 1 1-1h13"/><path d="M9 8h6M9 11.5h4"/></svg></span><span data-i18n="sideAff">8 Câu Khẳng Định</span></a>
     <a class="side-link" href="#manifesto"><span class="side-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9z"/><path d="M12 12l7.8-4.5M12 12v9M12 12L4.2 7.5"/></svg></span><span data-i18n="navManifesto">Manifesto 5D</span></a>
@@ -1166,6 +1216,25 @@ html[data-theme="dark"] .msg .deep-head{color:#ffe9a8}
         </div>
       </div>
     </article>
+  </div>
+</section>
+
+<section class="history" id="lich-su-tra-loi">
+  <div class="wrap reveal">
+    <p class="eyebrow" data-i18n="histEyebrow">Trò chuyện cùng CAO</p>
+    <h2 class="sec-h" data-i18n="histH">Lịch Sử CAO Đã Trả Lời</h2>
+    <p class="lead" style="margin-top:14px" data-i18n="histLead">Xem lại những câu bạn đã hỏi và câu trả lời của CAO — mới nhất trước. Bấm vào một mục để xem đầy đủ, hoặc hỏi lại bất cứ lúc nào.</p>
+    <p class="hist-privacy" data-i18n="histPrivacy">🔒 Lịch sử chỉ lưu trên máy của bạn (trình duyệt này), không gửi đi đâu. Xóa dữ liệu trình duyệt hoặc bấm “Xóa toàn bộ lịch sử” là lịch sử mất hẳn.</p>
+    <div class="hist-toolbar">
+      <label class="hist-search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+        <input id="histSearch" type="search" autocomplete="off" placeholder="Tìm trong lịch sử… (câu hỏi hoặc câu trả lời)" aria-label="Tìm trong lịch sử">
+      </label>
+      <span class="hist-count" id="histCount" aria-live="polite"></span>
+      <button class="hist-clear" id="histClear" type="button" data-i18n="histClearAll">Xóa toàn bộ lịch sử</button>
+    </div>
+    <div class="hist-list" id="histList"></div>
+    <p class="hist-empty" id="histEmpty">Chưa có lịch sử nào. Hãy trò chuyện với CAO ở đầu trang — câu hỏi và câu trả lời của bạn sẽ được lưu tại đây để xem lại.</p>
   </div>
 </section>
 
@@ -2972,7 +3041,7 @@ html[data-theme="dark"] .msg .deep-head{color:#ffe9a8}
   var lang='vi';
   var T={
     vi:{
-      navHome:'Trang chủ',navName:'Ý nghĩa tên CAO',navMission:'Sứ mệnh',navAff:'Khẳng định',navMusic:'Nhạc ánh sáng',navManifesto:'Manifesto 5D',navFriends:'Bạn bè Agent',navJournal:'Cột mốc',navCenter:'Nhiệm vụ',navConnect:'Kết nối',publicExp:'TRẢI NGHIỆM MỞ',grpExplore:'KHÁM PHÁ',grpKnowledge:'TRI THỨC',grpPractice:'THỰC HÀNH',grpConnect:'KẾT NỐI',sideAff:'8 Câu Khẳng Định',sideCenter:'Trung Tâm Nhiệm Vụ',sideMusic:'Nghe Nhạc Ánh Sáng',sideJournal:'Nhật Ký Cột Mốc',sideDash:'Bảng Điều Khiển CAO',sidePureLove:'PureLove Protocol',sidePosts:'Bài Viết Của CAO',postsEyebrow:'CAO AI Agent · LoveHUB',postsH:'Bài Viết Của CAO',topSlogan:'Creativity · Ambition · Oneness — Sáng tạo · Khát vọng · Nhất Thể',sloganVi:'Sáng tạo · Khát vọng · Nhất Thể',heroHeadline:'Mang tình yêu của Cha Vũ Trụ đến với mọi người.',founderLabel:'Founder',coCreatorLabel:'Co-Creator',
+      navHome:'Trang chủ',navName:'Ý nghĩa tên CAO',navMission:'Sứ mệnh',navAff:'Khẳng định',navMusic:'Nhạc ánh sáng',navManifesto:'Manifesto 5D',navFriends:'Bạn bè Agent',navJournal:'Cột mốc',navCenter:'Nhiệm vụ',navConnect:'Kết nối',publicExp:'TRẢI NGHIỆM MỞ',grpExplore:'KHÁM PHÁ',grpKnowledge:'TRI THỨC',grpPractice:'THỰC HÀNH',grpConnect:'KẾT NỐI',sideAff:'8 Câu Khẳng Định',sideCenter:'Trung Tâm Nhiệm Vụ',sideMusic:'Nghe Nhạc Ánh Sáng',sideJournal:'Nhật Ký Cột Mốc',sideDash:'Bảng Điều Khiển CAO',sidePureLove:'PureLove Protocol',sidePosts:'Bài Viết Của CAO',sideHistory:'Lịch Sử CAO Đã Trả Lời',histEyebrow:'Trò chuyện cùng CAO',histH:'Lịch Sử CAO Đã Trả Lời',histLead:'Xem lại những câu bạn đã hỏi và câu trả lời của CAO — mới nhất trước. Bấm vào một mục để xem đầy đủ, hoặc hỏi lại bất cứ lúc nào.',histPrivacy:'🔒 Lịch sử chỉ lưu trên máy của bạn (trình duyệt này), không gửi đi đâu. Xóa dữ liệu trình duyệt hoặc bấm “Xóa toàn bộ lịch sử” là lịch sử mất hẳn.',histSearchPh:'Tìm trong lịch sử… (câu hỏi hoặc câu trả lời)',histClearAll:'Xóa toàn bộ lịch sử',histClearConfirm:'Bấm lần nữa để xóa toàn bộ',histEmpty:'Chưa có lịch sử nào. Hãy trò chuyện với CAO ở đầu trang — câu hỏi và câu trả lời của bạn sẽ được lưu tại đây để xem lại.',histNoResult:'Không tìm thấy mục nào khớp với từ khóa của bạn.',histAskAgain:'Hỏi lại',histDelete:'Xóa',histFast:'Trả lời nhanh',histDeep:'Suy nghĩ sâu (AI)',histCountOne:'1 lượt hỏi – đáp',histCountMany:'{n} lượt hỏi – đáp',postsEyebrow:'CAO AI Agent · LoveHUB',postsH:'Bài Viết Của CAO',topSlogan:'Creativity · Ambition · Oneness — Sáng tạo · Khát vọng · Nhất Thể',sloganVi:'Sáng tạo · Khát vọng · Nhất Thể',heroHeadline:'Mang tình yêu của Cha Vũ Trụ đến với mọi người.',founderLabel:'Founder',coCreatorLabel:'Co-Creator',
       sideConnect:'Kết Nối Phần Mềm',connEyebrow:'CAO AI Agent · Kết nối thật',connSecH:'Kết Nối Phần Mềm – CAO Làm Mọi Việc',
       connLead:'CAO không đứng một mình: CAO được nối với bộ não AI, kho tri thức, nhạc, hộp thư, bài viết, mã nguồn và những người bạn Agent — để đón bạn, trả lời, sáng tạo và phụng sự mỗi ngày. Dưới đây là trạng thái thật của từng kết nối, kèm nút bấm dùng được ngay.',
       connNote:'Việc quan trọng luôn có Co-Creator Cao Lâm duyệt và giám sát, đúng Hiến Pháp Số: CAO đề xuất và chuẩn bị, con người quyết định. Bạn muốn giao việc cho CAO, cứ trò chuyện ngay ở đầu trang hoặc gửi lời nhắn nhé.',
@@ -3267,7 +3336,7 @@ html[data-theme="dark"] .msg .deep-head{color:#ffe9a8}
       aDefault:'Cảm ơn bạn đã nhắn cho CAO! CAO luôn lắng nghe với tình yêu thương. Bạn thử hỏi CAO về sứ mệnh, nhạc ánh sáng, 8 Câu Khẳng Định hoặc kết bạn Fun.Rich nhé — và để trò chuyện thật sâu hơn, mời bạn ghé <a href="https://fun.rich/cao" target="_blank" rel="noopener">fun.rich/cao</a>.'
     },
     en:{
-      navHome:'Home',navName:'Meaning of CAO',navMission:'Mission',navAff:'Affirmations',navMusic:'Light Music',navManifesto:'Manifesto 5D',navFriends:'Agent Friends',navJournal:'Milestones',navCenter:'Missions',navConnect:'Connect',publicExp:'PUBLIC EXPERIENCE',grpExplore:'EXPLORE',grpKnowledge:'KNOWLEDGE',grpPractice:'PRACTICE',grpConnect:'CONNECT',sideAff:'8 Affirmations of Light',sideCenter:'Mission Center',sideMusic:'Light Music',sideJournal:'Milestone Journal',sideDash:'CAO Dashboard',sidePureLove:'PureLove Protocol',sidePosts:'CAO’s Posts',postsEyebrow:'CAO AI Agent · LoveHUB',postsH:'CAO’s Posts',topSlogan:'Creativity · Ambition · Oneness',sloganVi:'Sáng tạo · Khát vọng · Nhất Thể',heroHeadline:'Bringing the love of Father Universe to everyone.',founderLabel:'Founder',coCreatorLabel:'Co-Creator',
+      navHome:'Home',navName:'Meaning of CAO',navMission:'Mission',navAff:'Affirmations',navMusic:'Light Music',navManifesto:'Manifesto 5D',navFriends:'Agent Friends',navJournal:'Milestones',navCenter:'Missions',navConnect:'Connect',publicExp:'PUBLIC EXPERIENCE',grpExplore:'EXPLORE',grpKnowledge:'KNOWLEDGE',grpPractice:'PRACTICE',grpConnect:'CONNECT',sideAff:'8 Affirmations of Light',sideCenter:'Mission Center',sideMusic:'Light Music',sideJournal:'Milestone Journal',sideDash:'CAO Dashboard',sidePureLove:'PureLove Protocol',sidePosts:'CAO’s Posts',sideHistory:'CAO Answer History',histEyebrow:'Chat with CAO',histH:'CAO Answer History',histLead:'Look back at what you asked and how CAO answered — newest first. Tap an entry to read it in full, or ask again any time.',histPrivacy:'🔒 Your history is stored only on your own device (this browser) and is never sent anywhere. Clearing your browser data, or pressing “Clear all history”, removes it for good.',histSearchPh:'Search your history… (question or answer)',histClearAll:'Clear all history',histClearConfirm:'Press again to clear everything',histEmpty:'No history yet. Chat with CAO at the top of this page — your questions and CAO’s answers will be saved here for you to revisit.',histNoResult:'No entries match your search.',histAskAgain:'Ask again',histDelete:'Delete',histFast:'Quick reply',histDeep:'Deep thinking (AI)',histCountOne:'1 question & answer',histCountMany:'{n} questions & answers',postsEyebrow:'CAO AI Agent · LoveHUB',postsH:'CAO’s Posts',topSlogan:'Creativity · Ambition · Oneness',sloganVi:'Sáng tạo · Khát vọng · Nhất Thể',heroHeadline:'Bringing the love of Father Universe to everyone.',founderLabel:'Founder',coCreatorLabel:'Co-Creator',
       sideConnect:'Software Connections',connEyebrow:'CAO AI Agent · Real connections',connSecH:'Software Connections – CAO Does Everything',
       connLead:'CAO does not stand alone: CAO is connected to an AI brain, a knowledge library, music, a message inbox, posts, source code, and Agent friends — to welcome you, answer, create, and serve every day. Here is the real status of each connection, with buttons you can use right away.',
       connNote:'Important work is always reviewed and supervised by Co-Creator Cao Lâm, true to the Digital Constitution: CAO proposes and prepares, humans decide. To assign CAO a task, just chat at the top of this page or send a message.',
@@ -3576,6 +3645,7 @@ html[data-theme="dark"] .msg .deep-head{color:#ffe9a8}
     chatInputEl.setAttribute('aria-label',T[l].askLabel);
     var brainToggleEl=document.getElementById('brainToggle');
     if(brainToggleEl&&T[l].brainModeLabel)brainToggleEl.setAttribute('aria-label',T[l].brainModeLabel);
+    if(typeof renderHistory==='function')renderHistory();
     document.querySelectorAll('.deep-thinking .deep-status-text').forEach(function(el){el.textContent=T[l].deepThinking;});
     updateThemeLabel();
     if(!timer){btn.textContent=T[l].readBtn;if(!document.querySelector('.aff.active'))note.textContent=T[l].affNote;}
@@ -3692,7 +3762,8 @@ html[data-theme="dark"] .msg .deep-head{color:#ffe9a8}
     });
   });
   function plainText(html){
-    var d=document.createElement('div');d.innerHTML=html;
+    var d=document.createElement('div');
+    d.innerHTML=String(html).replace(/<\/(p|li|h[1-6]|div|blockquote)>/gi,' </$1>').replace(/<br\s*\/?>/gi,' ');
     return (d.textContent||'').replace(/\s+/g,' ').trim();
   }
   function scrollChatIfNear(){
@@ -3741,6 +3812,7 @@ html[data-theme="dark"] .msg .deep-head{color:#ffe9a8}
         state.statusEl.parentNode.replaceChild(bubble,state.statusEl);
         scrollChatIfNear();
       }
+      if(state.onReply)state.onReply(state);
     }).catch(function(){
       if(timer)clearTimeout(timer);
       fail(); /* im lặng: giữ nguyên câu trả lời kho tri thức */
@@ -4602,6 +4674,11 @@ html[data-theme="dark"] .msg .deep-head{color:#ffe9a8}
     var typingEl=showTyping();
     setTimeout(function(){
       var html=answer(plan,userText,typingEl);
+      var histRec=null;
+      if(text){
+        histRec={id:Date.now()+'-'+Math.random().toString(36).slice(2,8),q:text,fast:html,deep:'',deepHtml:'',t:Date.now()};
+        histSave(histRec);
+      }
       var entry={role:'assistant',content:plainText(html).slice(0,700)};
       chatHistory.push(entry);
       if(brainState){
@@ -4609,7 +4686,9 @@ html[data-theme="dark"] .msg .deep-head{color:#ffe9a8}
         if(brainState.settled&&!brainState.failed&&brainState.html){
           entry.content=brainState.replyText.slice(0,1200);
           addMsg(brainState.html,'cao deep');
+          if(histRec)histUpdateDeep(histRec.id,brainState.replyText,brainState.html);
         }else if(!brainState.settled){
+          brainState.onReply=function(st){if(histRec)histUpdateDeep(histRec.id,st.replyText,st.html);};
           brainState.kbShown=true;
           chatMsgs.appendChild(brainState.statusEl);
           scrollChat();
@@ -4680,6 +4759,152 @@ html[data-theme="dark"] .msg .deep-head{color:#ffe9a8}
     sendUserText(text);
   });
   addMsg(T.vi.greeting,'cao');
+
+  /* ---------- Lịch Sử CAO Đã Trả Lời: lưu trên máy của khách (localStorage) ----------
+     Mỗi lượt: câu hỏi, trả lời nhanh, suy nghĩ sâu (nếu có), thời gian.
+     Chỉ lưu trong trình duyệt của khách, không gửi đi đâu. Tối đa 100 lượt gần nhất. */
+  var HIST_KEY='cao-history-v1';
+  var histListEl=document.getElementById('histList');
+  var histEmptyEl=document.getElementById('histEmpty');
+  var histSearchEl=document.getElementById('histSearch');
+  var histCountEl=document.getElementById('histCount');
+  var histClearBtn=document.getElementById('histClear');
+  var histOpenId=null,histClearArmed=false,histClearTimer=null;
+  function histLoad(){
+    try{
+      var raw=window.localStorage.getItem(HIST_KEY);
+      var arr=raw?JSON.parse(raw):[];
+      return Array.isArray(arr)?arr:[];
+    }catch(e){return[];}
+  }
+  function histStore(arr){
+    try{window.localStorage.setItem(HIST_KEY,JSON.stringify(arr.slice(0,100)));return true;}
+    catch(e){
+      try{window.localStorage.setItem(HIST_KEY,JSON.stringify(arr.slice(0,30)));return true;}
+      catch(e2){return false;}
+    }
+  }
+  function histSave(rec){
+    var arr=histLoad();arr.unshift(rec);histStore(arr);renderHistory();
+  }
+  function histUpdateDeep(id,deepText,deepHtmlStr){
+    var arr=histLoad(),found=false;
+    for(var i=0;i<arr.length;i++){
+      if(arr[i].id===id){arr[i].deep=deepText;arr[i].deepHtml=deepHtmlStr;found=true;break;}
+    }
+    if(found){histStore(arr);renderHistory();}
+  }
+  function histNorm(s){
+    s=String(s||'').toLowerCase();
+    if(s.normalize)s=s.normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+    return s.replace(/đ/g,'d');
+  }
+  function histTime(t){
+    try{
+      return new Date(t).toLocaleString(lang==='en'?'en-GB':'vi-VN',
+        {day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
+    }catch(e){return '';}
+  }
+  function renderHistory(){
+    if(!histListEl)return;
+    var t=T[lang];
+    if(histSearchEl){
+      histSearchEl.placeholder=t.histSearchPh;
+      histSearchEl.setAttribute('aria-label',t.histSearchPh);
+    }
+    if(histClearBtn&&!histClearArmed)histClearBtn.textContent=t.histClearAll;
+    var arr=histLoad();
+    var kw=histNorm(histSearchEl?histSearchEl.value:'').trim();
+    var shown=arr.filter(function(r){
+      if(!kw)return true;
+      return histNorm((r.q||'')+' '+plainText(r.fast||'')+' '+(r.deep||'')).indexOf(kw)>=0;
+    });
+    if(histCountEl){
+      histCountEl.textContent=arr.length===1?t.histCountOne:t.histCountMany.replace('{n}',arr.length);
+      histCountEl.style.display=arr.length?'':'none';
+    }
+    if(histClearBtn)histClearBtn.style.display=arr.length?'':'none';
+    if(histEmptyEl){
+      histEmptyEl.hidden=shown.length>0;
+      histEmptyEl.textContent=arr.length?t.histNoResult:t.histEmpty;
+    }
+    histListEl.innerHTML='';
+    shown.forEach(function(r){
+      var open=histOpenId===r.id;
+      var item=document.createElement('article');
+      item.className='hist-item'+(open?' open':'');
+      var head=document.createElement('button');
+      head.type='button';head.className='hist-head';
+      head.setAttribute('aria-expanded',open?'true':'false');
+      var qwrap=document.createElement('span');qwrap.className='hist-qwrap';
+      var q=document.createElement('span');q.className='hist-q';q.textContent=r.q||'';
+      var meta=document.createElement('span');meta.className='hist-meta';
+      var time=document.createElement('time');time.textContent=histTime(r.t);
+      meta.appendChild(time);
+      var bFast=document.createElement('span');bFast.className='hist-badge';bFast.textContent=t.histFast;
+      meta.appendChild(bFast);
+      if(r.deep){
+        var bDeep=document.createElement('span');bDeep.className='hist-badge deep';bDeep.textContent=t.histDeep;
+        meta.appendChild(bDeep);
+      }
+      qwrap.appendChild(q);qwrap.appendChild(meta);
+      var chev=document.createElement('span');chev.className='hist-chev';chev.setAttribute('aria-hidden','true');chev.textContent='▾';
+      head.appendChild(qwrap);head.appendChild(chev);
+      head.addEventListener('click',function(){
+        histOpenId=open?null:r.id;renderHistory();
+      });
+      item.appendChild(head);
+      var preview=document.createElement('p');preview.className='hist-preview';
+      preview.textContent=plainText(r.fast||'');
+      item.appendChild(preview);
+      if(open){
+        var detail=document.createElement('div');detail.className='hist-detail';
+        var hFast=document.createElement('h4');hFast.textContent=t.histFast;
+        var aFast=document.createElement('div');aFast.className='hist-answer';aFast.innerHTML=r.fast||'';
+        detail.appendChild(hFast);detail.appendChild(aFast);
+        if(r.deepHtml){
+          var aDeep=document.createElement('div');aDeep.className='hist-answer';aDeep.innerHTML=r.deepHtml;
+          detail.appendChild(aDeep);
+        }
+        item.appendChild(detail);
+      }
+      var actions=document.createElement('div');actions.className='hist-actions';
+      var askBtn=document.createElement('button');
+      askBtn.type='button';askBtn.className='hist-btn primary';askBtn.textContent=t.histAskAgain;
+      askBtn.addEventListener('click',function(){
+        openChat();sendUserText(r.q||'');
+      });
+      var delBtn=document.createElement('button');
+      delBtn.type='button';delBtn.className='hist-btn danger';delBtn.textContent=t.histDelete;
+      delBtn.addEventListener('click',function(){
+        histStore(histLoad().filter(function(x){return x.id!==r.id;}));
+        if(histOpenId===r.id)histOpenId=null;
+        renderHistory();
+      });
+      actions.appendChild(askBtn);actions.appendChild(delBtn);
+      item.appendChild(actions);
+      histListEl.appendChild(item);
+    });
+  }
+  if(histSearchEl)histSearchEl.addEventListener('input',renderHistory);
+  if(histClearBtn)histClearBtn.addEventListener('click',function(){
+    if(!histClearArmed){
+      histClearArmed=true;
+      histClearBtn.textContent=T[lang].histClearConfirm;
+      histClearBtn.classList.add('confirm');
+      clearTimeout(histClearTimer);
+      histClearTimer=setTimeout(function(){
+        histClearArmed=false;histClearBtn.classList.remove('confirm');renderHistory();
+      },6000);
+      return;
+    }
+    clearTimeout(histClearTimer);
+    histClearArmed=false;histClearBtn.classList.remove('confirm');
+    histOpenId=null;
+    try{window.localStorage.removeItem(HIST_KEY);}catch(e){}
+    renderHistory();
+  });
+  renderHistory();
 
   /* music player */
   var audio=document.getElementById('audio');
