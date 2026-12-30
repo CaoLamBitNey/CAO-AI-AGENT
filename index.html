@@ -999,6 +999,26 @@ html[data-theme="dark"] .hist-btn{color:#ffe9a8}
 html[data-theme="dark"] .hist-btn.primary{color:#fff}
 @media(max-width:560px){.hist-item{padding:4px 16px 16px}.hist-clear{flex:1 1 100%}.hist-count{order:3}}
 @media(prefers-reduced-motion:reduce){.hist-chev{transition:none}}
+
+/* ===== Khung chat tự mở rộng khi có câu trả lời =====
+   Trước đây khung bị giới hạn chiều cao (54vh/48vh) và cuộn bên trong nên
+   câu trả lời dài bị cắt cụt, người hỏi phải vào Lịch Sử mới đọc trọn.
+   Nay hễ hỏi/trả lời, khung mở rộng hết cỡ: bỏ giới hạn chiều cao, bỏ cuộn
+   trong khung, câu trả lời hiện đầy đủ ngay trên trang và trang tự cuộn
+   tới đầu câu trả lời (xem revealMsg). */
+.tri-msgs.answer-open{max-height:none;overflow:visible;padding:22px;border:1.5px solid rgba(227,200,120,.85);border-radius:28px;background:rgba(255,255,255,.45);box-shadow:0 24px 56px rgba(13,58,110,.12)}
+.tri-msgs.answer-open .msg.cao{max-width:100%}
+.tri-msgs.answer-open .msg.me{max-width:92%}
+html[data-theme="dark"] .tri-msgs.answer-open{border-color:#8a6d1f;background:rgba(10,47,38,.5)}
+@media(min-width:901px){
+  /* máy tính: cột chat rộng ra, cột logo thu gọn lại nhường chỗ cho câu trả lời */
+  .tri-main.chat-wide{grid-template-columns:minmax(0,1fr) minmax(200px,240px);gap:clamp(24px,3.5vw,44px)}
+  .tri-main.chat-wide .tri-logo img{width:min(240px,100%)}
+}
+@media(max-width:900px){
+  .tri-msgs.answer-open{padding:16px 14px;border-radius:22px}
+  .tri-msgs.answer-open .msg.me{max-width:96%}
+}
 </style>
 </head>
 <body>
@@ -3751,34 +3771,43 @@ html[data-theme="dark"] .hist-btn.primary{color:#fff}
     chatMsgs.appendChild(d);
     return d;
   }
-  /* Hiện ngay bong bóng mới nhất trước mắt người hỏi — không phải quay lại Lịch Sử tìm:
-     cuộn khung chat tới đầu câu trả lời (câu dài đọc từ đầu; câu ngắn cuộn xuống cuối
-     để thấy cả câu hỏi), rồi cuộn cả trang tới khung chat nếu khung đang ngoài màn hình
-     (trên điện thoại ô nhập nằm dưới khung chat nên trước đây trả lời hiện ở trên mà không thấy). */
+  /* Khung chat tự mở rộng ngay khi hỏi/có trả lời: bỏ giới hạn chiều cao và
+     cuộn trong khung (CSS .answer-open) để câu trả lời dài hiện trọn trên
+     trang, không bị cắt cụt và không phải vào Lịch Sử mới đọc được. */
+  function expandChat(){
+    chatMsgs.classList.add('answer-open');
+    var main=chatMsgs.closest?chatMsgs.closest('.tri-main'):null;
+    if(main)main.classList.add('chat-wide');
+  }
+  /* Hiện ngay bong bóng mới nhất trước mắt người hỏi — không phải quay lại
+     Lịch Sử tìm: mở rộng khung chat, rồi cuộn cả trang tới đầu câu trả lời
+     (câu ngắn thì cuộn tới câu hỏi để thấy trọn cả hỏi lẫn đáp). */
   function revealMsg(el){
     if(!el||!el.parentNode)return;
+    expandChat();
     if(el.classList.contains('cao'))el.classList.add('fresh');
-    requestAnimationFrame(function(){
+    /* chờ khung mở rộng xong mới đo vị trí */
+    requestAnimationFrame(function(){requestAnimationFrame(function(){
       if(!el.parentNode)return;
-      var cRect=chatMsgs.getBoundingClientRect();
-      var eRect=el.getBoundingClientRect();
-      var prev=el.previousElementSibling;
-      var fitsWithPrev=prev&&(eRect.height+prev.getBoundingClientRect().height+44<=chatMsgs.clientHeight);
-      var target=fitsWithPrev?chatMsgs.scrollHeight
-        :chatMsgs.scrollTop+(eRect.top-cRect.top)-10;
-      chatMsgs.style.scrollBehavior='auto';
-      chatMsgs.scrollTop=Math.max(0,target);
-      chatMsgs.style.scrollBehavior='';
       var topbar=document.querySelector('.topbar');
-      var offset=(topbar?topbar.offsetHeight:0)+10;
-      cRect=chatMsgs.getBoundingClientRect();
-      var visible=cRect.top>=offset-6&&cRect.bottom<=window.innerHeight+6;
-      if(!visible){
-        var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        window.scrollTo({top:Math.max(0,window.pageYOffset+cRect.top-offset),
-                         behavior:reduced?'auto':'smooth'});
+      var offset=(topbar?topbar.offsetHeight:0)+12;
+      var eRect=el.getBoundingClientRect();
+      var targetTop=eRect.top;
+      if(el.classList.contains('cao')){
+        var prev=el.previousElementSibling;
+        /* hỏi + đáp vừa một màn hình: hiện từ câu hỏi để đọc trọn cả hai */
+        if(prev&&prev.classList.contains('me')
+           &&prev.getBoundingClientRect().height+eRect.height+14<=window.innerHeight-offset-16){
+          targetTop=prev.getBoundingClientRect().top;
+        }
+      }else if(eRect.height>window.innerHeight-offset-90){
+        /* câu hỏi dán vào quá dài: cuộn tới cuối câu hỏi để thấy CAO đang trả lời */
+        targetTop=eRect.bottom-(window.innerHeight-offset-90);
       }
-    });
+      var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({top:Math.max(0,window.pageYOffset+targetTop-offset),
+                       behavior:reduced?'auto':'smooth'});
+    });});
   }
   function escHtml(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
   /* instant feedback: the visitor sees CAO is answering the moment they send */
@@ -3864,8 +3893,11 @@ html[data-theme="dark"] .hist-btn.primary{color:#fff}
     return state;
   }
   function openChat(){
-    /* chat hòa vào đầu trang (mẫu TRI): cuộn về khu trò chuyện, không mở hộp nổi */
-    document.getElementById('top').scrollIntoView({behavior:'smooth'});
+    /* chat hòa vào đầu trang (mẫu TRI): cuộn về khu trò chuyện, không mở hộp nổi.
+       Khung đã mở rộng dài thì cuộn tới ô hỏi để hỏi tiếp ngay. */
+    var dest=chatMsgs.classList.contains('answer-open')
+      ?document.getElementById('chatForm'):document.getElementById('top');
+    dest.scrollIntoView({behavior:'smooth',block:dest.id==='chatForm'?'center':'start'});
     if(!chatMsgs.children.length)addMsg(T[lang].greeting,'cao');
     scrollChat();
     /* only auto-focus with a real keyboard — on phones the keyboard would cover the reply */
