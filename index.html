@@ -938,6 +938,10 @@ html[data-theme="dark"] .greet-card{background:#0a2f26}
 .msg .deep-head{font-weight:800;color:var(--emerald-deep);margin-bottom:7px}
 .msg .deep-model{display:block;margin-top:11px;padding-top:9px;border-top:1px dashed var(--gold-soft);font-size:.84rem;color:var(--muted)}
 .msg.deep-thinking{font-style:italic}
+/* câu trả lời mới nhất vừa hiện: viền vàng nhẹ một nhịp để mắt bắt ngay */
+@keyframes msgFresh{0%{box-shadow:0 0 0 3px rgba(242,201,76,.85),0 10px 32px rgba(212,160,23,.28)}100%{box-shadow:0 0 0 0 rgba(242,201,76,0),0 10px 32px rgba(13,58,110,.07)}}
+.tri-msgs .msg.fresh{animation:msgFresh 1.8s ease-out}
+@media(prefers-reduced-motion:reduce){.tri-msgs .msg.fresh{animation:none}}
 html[data-theme="dark"] .brain-toggle{background:rgba(10,47,38,.7);border-color:#8a6d1f}
 html[data-theme="dark"] .brain-toggle button{color:#cdeede}
 html[data-theme="dark"] .brain-toggle button.on{color:#fff}
@@ -3740,14 +3744,41 @@ html[data-theme="dark"] .hist-btn.primary{color:#fff}
   var chatStarted=false;
   function scrollChat(){
     requestAnimationFrame(function(){chatMsgs.scrollTop=chatMsgs.scrollHeight;});
-    setTimeout(function(){chatMsgs.scrollTop=chatMsgs.scrollHeight;},80);
   }
   function addMsg(html,who){
     var d=document.createElement('div');
     d.className='msg '+who;d.innerHTML=html;
     chatMsgs.appendChild(d);
-    scrollChat();
     return d;
+  }
+  /* Hiện ngay bong bóng mới nhất trước mắt người hỏi — không phải quay lại Lịch Sử tìm:
+     cuộn khung chat tới đầu câu trả lời (câu dài đọc từ đầu; câu ngắn cuộn xuống cuối
+     để thấy cả câu hỏi), rồi cuộn cả trang tới khung chat nếu khung đang ngoài màn hình
+     (trên điện thoại ô nhập nằm dưới khung chat nên trước đây trả lời hiện ở trên mà không thấy). */
+  function revealMsg(el){
+    if(!el||!el.parentNode)return;
+    if(el.classList.contains('cao'))el.classList.add('fresh');
+    requestAnimationFrame(function(){
+      if(!el.parentNode)return;
+      var cRect=chatMsgs.getBoundingClientRect();
+      var eRect=el.getBoundingClientRect();
+      var prev=el.previousElementSibling;
+      var fitsWithPrev=prev&&(eRect.height+prev.getBoundingClientRect().height+44<=chatMsgs.clientHeight);
+      var target=fitsWithPrev?chatMsgs.scrollHeight
+        :chatMsgs.scrollTop+(eRect.top-cRect.top)-10;
+      chatMsgs.style.scrollBehavior='auto';
+      chatMsgs.scrollTop=Math.max(0,target);
+      chatMsgs.style.scrollBehavior='';
+      var topbar=document.querySelector('.topbar');
+      var offset=(topbar?topbar.offsetHeight:0)+10;
+      cRect=chatMsgs.getBoundingClientRect();
+      var visible=cRect.top>=offset-6&&cRect.bottom<=window.innerHeight+6;
+      if(!visible){
+        var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({top:Math.max(0,window.pageYOffset+cRect.top-offset),
+                         behavior:reduced?'auto':'smooth'});
+      }
+    });
   }
   function escHtml(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
   /* instant feedback: the visitor sees CAO is answering the moment they send */
@@ -3781,9 +3812,6 @@ html[data-theme="dark"] .hist-btn.primary{color:#fff}
     var d=document.createElement('div');
     d.innerHTML=String(html).replace(/<\/(p|li|h[1-6]|div|blockquote)>/gi,' </$1>').replace(/<br\s*\/?>/gi,' ');
     return (d.textContent||'').replace(/\s+/g,' ').trim();
-  }
-  function scrollChatIfNear(){
-    if(chatMsgs.scrollHeight-chatMsgs.scrollTop-chatMsgs.clientHeight<240)scrollChat();
   }
   /* dựng bong bóng suy nghĩ sâu: thoát HTML trước, chỉ giữ **đậm** và đoạn văn */
   function deepHtml(reply,model,langAtSend){
@@ -3826,7 +3854,7 @@ html[data-theme="dark"] .hist-btn.primary{color:#fff}
         var bubble=document.createElement('div');
         bubble.className='msg cao deep';bubble.innerHTML=state.html;
         state.statusEl.parentNode.replaceChild(bubble,state.statusEl);
-        scrollChatIfNear();
+        revealMsg(bubble); /* suy nghĩ sâu về lúc nào hiện ngay lúc đó và cuộn tới */
       }
       if(state.onReply)state.onReply(state);
     }).catch(function(){
@@ -4694,8 +4722,8 @@ html[data-theme="dark"] .hist-btn.primary{color:#fff}
         html+='<p style="text-align:center;color:var(--gold);margin:14px 0">✦ ✦ ✦</p>'+topicHtml(plan.second,false);
       }
     }
-    addMsg(html,'cao');
-    return html;
+    var el=addMsg(html,'cao');
+    return {html:html,el:el};
   }
   function replySoon(plan,userText,opts){
     opts=opts||{};
@@ -4707,7 +4735,8 @@ html[data-theme="dark"] .hist-btn.primary{color:#fff}
     var brainState=useBrain?askBrain(text,historySnapshot,lang):null;
     var typingEl=showTyping();
     setTimeout(function(){
-      var html=answer(plan,userText,typingEl);
+      var ans=answer(plan,userText,typingEl);
+      var html=ans.html,revealEl=ans.el;
       var histRec=null;
       if(text){
         histRec={id:Date.now()+'-'+Math.random().toString(36).slice(2,8),q:text,fast:html,deep:'',deepHtml:'',t:Date.now()};
@@ -4719,21 +4748,21 @@ html[data-theme="dark"] .hist-btn.primary{color:#fff}
         brainState.assistantEntry=entry;
         if(brainState.settled&&!brainState.failed&&brainState.html){
           entry.content=brainState.replyText.slice(0,1200);
-          addMsg(brainState.html,'cao deep');
+          revealEl=addMsg(brainState.html,'cao deep');
           if(histRec)histUpdateDeep(histRec.id,brainState.replyText,brainState.html);
         }else if(!brainState.settled){
           brainState.onReply=function(st){if(histRec)histUpdateDeep(histRec.id,st.replyText,st.html);};
           brainState.kbShown=true;
           chatMsgs.appendChild(brainState.statusEl);
-          scrollChat();
         }
         /* AI đã lỗi trước khi kho tri thức trả lời: không hiện gì thêm */
       }
+      revealMsg(revealEl); /* hỏi xong hiện câu trả lời luôn, tự cuộn tới */
     },650);
   }
   document.querySelectorAll('#chatChips .chip').forEach(function(chip){
     chip.addEventListener('click',function(){
-      addMsg(escHtml(chip.textContent),'me');
+      revealMsg(addMsg(escHtml(chip.textContent),'me'));
       /* start playback inside the tap itself so browsers allow the sound */
       if(chip.getAttribute('data-q')==='music'){startMusic(true);}
       replySoon({key:chip.getAttribute('data-q')},chip.textContent.trim(),
@@ -4778,7 +4807,7 @@ html[data-theme="dark"] .hist-btn.primary{color:#fff}
   });
   function sendUserText(text){
     var d=document.createElement('div');d.className='msg me';d.textContent=text;
-    chatMsgs.appendChild(d);scrollChat();
+    chatMsgs.appendChild(d);revealMsg(d);
     var plan=planReply(text);
     /* play inside the send gesture itself so the browser allows the sound */
     if(plan.key==='music'||plan.second==='music'){startMusic(true);}
@@ -4788,8 +4817,10 @@ html[data-theme="dark"] .hist-btn.primary{color:#fff}
     e.preventDefault();
     var input=document.getElementById('chatInput');
     var text=input.value.trim();
-    if(!text){addMsg(T[lang].askHint,'cao');return;}
+    if(!text){revealMsg(addMsg(T[lang].askHint,'cao'));return;}
     input.value='';
+    /* điện thoại: đóng bàn phím để câu trả lời hiện trọn trên màn hình */
+    if(window.matchMedia&&window.matchMedia('(pointer:coarse)').matches)input.blur();
     sendUserText(text);
   });
   addMsg(T.vi.greeting,'cao');
